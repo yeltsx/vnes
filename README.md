@@ -34,6 +34,14 @@ Para criar uma versão HTML independente, execute `npm run export`. O resultado 
 
 O Google Fonts é opcional; há fontes locais de substituição. Não há cadastro, banco de dados, analytics ou formulários. As plataformas externas têm políticas próprias.
 
+## Busca e indexação
+
+O título, a descrição e os metadados de compartilhamento estão em `index.html`. A página declara `https://vnes.com.br/` como endereço canônico e inclui dados estruturados de Organization, WebSite e WebPage, sem se apresentar como serviço clínico ou de emergência.
+
+Os termos de busca aparecem em perguntas e respostas visíveis, com acolhimento e limites do serviço. A página não utiliza a tag `meta keywords`. Não foram medidos volumes de busca e não há garantia de posicionamento.
+
+O `robots.txt` permite o rastreamento e informa o endereço de `sitemap.xml`. O sitemap pode ser enviado ao Google Search Console pelo responsável pelo domínio. Atualize `lastmod` quando houver mudanças relevantes no conteúdo.
+
 ## Proposta
 
 O VNES oferece escuta e apoio humano, sem vínculo político ou religioso. Opiniões são compartilhadas quando solicitadas. O conteúdo acolhe assuntos difíceis de compartilhar, sem expor ou rotular grupos específicos.

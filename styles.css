@@ -69,3 +69,4 @@ a:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid var
 .theme-control select{appearance:none;width:140px;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:10px 27px 10px 34px;background:var(--paper);color:var(--ink);font:500 .875rem var(--sans);cursor:pointer}
 @media(max-width:950px){.header-inner nav{display:none}}
 @media(max-width:600px){.header-cta{display:none}.header-inner{gap:14px}}
+.faqs p a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
