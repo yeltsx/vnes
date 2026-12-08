@@ -32,7 +32,11 @@ Com Node.js, execute `npm run dev` e abra `http://127.0.0.1:4173`. O servidor lo
 
 Para criar uma versão HTML independente, execute `npm run export`. O resultado fica em `exports/VNES-Preview.html`. Essa pasta está ignorada pelo Git e não faz parte da publicação.
 
-O Google Fonts é opcional; há fontes locais de substituição. Não há cadastro, banco de dados, analytics ou formulários. As plataformas externas têm políticas próprias.
+O Google Fonts é opcional; há fontes locais de substituição. Não há cadastro, banco de dados ou formulários. As plataformas externas têm políticas próprias.
+
+## Google Tag Manager
+
+O contêiner `GTM-T99PG4T4` é carregado de forma assíncrona no início do `<head>` de `index.html`, com inicialização de `dataLayer` e `gtag`. As tags e os disparadores são configurados e publicados no painel do Google Tag Manager. A instalação do contêiner, por si só, não confirma quais ferramentas de medição estão ativas.
 
 ## Busca e indexação
 
