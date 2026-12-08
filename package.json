@@ -1,0 +1,7 @@
+{
+  "name": "vnes-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VNES — Você Não Está Sozinho. Um site estático de apoio humano.",
+  "scripts": { "dev": "node serve.mjs", "check": "node --check dist/app.js" }
+}
