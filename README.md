@@ -17,7 +17,7 @@ O site está pronto para publicação direta pela branch no GitHub Pages, sem in
 
 O `index.html` na raiz abre o site e carrega os arquivos em `dist/`. O arquivo `.nojekyll` permite a publicação estática direta. O conteúdo de origem continua em `dist/index.html`; depois de editá-lo, execute `node export-preview.mjs` para atualizar a entrada da raiz e a visualização independente. Os caminhos relativos também funcionam em endereços como `https://usuario.github.io/vnes/`.
 
-O workflow `.github/workflows/pages.yml` é uma alternativa manual para quem configurar a origem do Pages como **GitHub Actions**. Ele não roda automaticamente para evitar disputar a publicação com o modo por branch.
+O workflow `.github/workflows/pages.yml` também publica `dist/` automaticamente em pushes para `main` e pode ser iniciado manualmente. Para usar esse modo, configure a origem do Pages como **GitHub Actions**. A entrada da raiz continua disponível para quem usa o modo por branch.
 
 No GitHub Free, o repositório precisa ser público para usar Pages. Repositórios privados exigem um plano compatível, como GitHub Pro. O site publicado no Pages normalmente é público mesmo quando o repositório é privado.
 
