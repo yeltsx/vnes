@@ -8,14 +8,16 @@ Requer Node.js. Execute `npm run dev` e abra http://127.0.0.1:4173.
 
 ## Publicação
 
-O site já inclui a publicação automática no GitHub Pages em `.github/workflows/pages.yml`.
+O site está pronto para publicação direta pela branch no GitHub Pages, sem instalar dependências ou executar uma compilação.
 
 1. Envie este projeto para a branch `main` de um repositório no GitHub.
-2. Em **Settings → Pages → Build and deployment → Source**, selecione **GitHub Actions**.
-3. Faça um push em `main` ou execute **Actions → Publish VNES to GitHub Pages → Run workflow**.
-4. O endereço publicado aparece na execução do workflow e na seção **Settings → Pages**.
+2. Em **Settings → Pages → Build and deployment → Source**, selecione **Deploy from a branch**.
+3. Escolha a branch **main** e a pasta **/(root)**. Salve.
+4. O GitHub publica a página a cada atualização da branch. O domínio configurado está em `CNAME`: `vnes.com.br`.
 
-O workflow envia somente `dist/` para a hospedagem. Não há dependências para instalar nem etapa de compilação. Os caminhos relativos também funcionam em endereços como `https://usuario.github.io/vnes/`.
+O `index.html` na raiz abre o site e carrega os arquivos em `dist/`. O arquivo `.nojekyll` permite a publicação estática direta. O conteúdo de origem continua em `dist/index.html`; depois de editá-lo, execute `node export-preview.mjs` para atualizar a entrada da raiz e a visualização independente. Os caminhos relativos também funcionam em endereços como `https://usuario.github.io/vnes/`.
+
+O workflow `.github/workflows/pages.yml` é uma alternativa manual para quem configurar a origem do Pages como **GitHub Actions**. Ele não roda automaticamente para evitar disputar a publicação com o modo por branch.
 
 No GitHub Free, o repositório precisa ser público para usar Pages. Repositórios privados exigem um plano compatível, como GitHub Pro. O site publicado no Pages normalmente é público mesmo quando o repositório é privado.
 

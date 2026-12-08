@@ -1,8 +1,7 @@
 name: Publish VNES to GitHub Pages
 
 on:
-  push:
-    branches: [main]
+  # Optional manual deployment; the active branch-based Pages build handles pushes.
   workflow_dispatch:
 
 permissions:
