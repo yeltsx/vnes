@@ -1,39 +1,41 @@
 # VNES — Você Não Está Sozinho
 
-Site estático em português, feito com HTML, CSS e JavaScript. Sem WordPress, dependências de execução, cadastro, banco de dados ou rastreamento.
+Site estático em português, feito com HTML, CSS e JavaScript. Escutar sem julgamentos, com apoio pelo Telegram e Discord.
 
-## Visualização local
+## Publicação pelo GitHub Pages
 
-Requer Node.js. Execute `npm run dev` e abra http://127.0.0.1:4173.
+Todos os arquivos do site ficam diretamente na raiz da branch `main`. Não há pasta `dist`, compilação, instalação de dependências ou workflow personalizado de GitHub Actions.
 
-## Publicação
+Em **Settings → Pages → Build and deployment**, configure:
 
-O site está pronto para publicação direta pela branch no GitHub Pages, sem instalar dependências ou executar uma compilação.
+- **Source:** Deploy from a branch.
+- **Branch:** main.
+- **Folder:** /(root).
 
-1. Envie este projeto para a branch `main` de um repositório no GitHub.
-2. Em **Settings → Pages → Build and deployment → Source**, selecione **Deploy from a branch**.
-3. Escolha a branch **main** e a pasta **/(root)**. Salve.
-4. O GitHub publica a página a cada atualização da branch. O domínio configurado está em `CNAME`: `vnes.com.br`.
+Salve para publicar. O arquivo `.nojekyll` identifica a publicação estática e `CNAME` preserva o domínio `vnes.com.br`. O DNS precisa estar apontado para o GitHub Pages.
 
-O `index.html` na raiz abre o site e carrega os arquivos em `dist/`. O arquivo `.nojekyll` permite a publicação estática direta. O conteúdo de origem continua em `dist/index.html`; depois de editá-lo, execute `node export-preview.mjs` para atualizar a entrada da raiz e a visualização independente. Os caminhos relativos também funcionam em endereços como `https://usuario.github.io/vnes/`.
+O GitHub administra o processo de publicação por branch. Eventuais restrições de conta ou de hospedagem precisam ser resolvidas no GitHub.
 
-O workflow `.github/workflows/pages.yml` também publica `dist/` automaticamente em pushes para `main` e pode ser iniciado manualmente. Para usar esse modo, configure a origem do Pages como **GitHub Actions**. A entrada da raiz continua disponível para quem usa o modo por branch.
+## Arquivos do site
 
-No GitHub Free, o repositório precisa ser público para usar Pages. Repositórios privados exigem um plano compatível, como GitHub Pro. O site publicado no Pages normalmente é público mesmo quando o repositório é privado.
+- `index.html`: conteúdo, navegação e links de contato.
+- `styles.css`: layout, cores e adaptação para celular.
+- `theme.js`: modos claro, escuro e automático; guarda somente a preferência no navegador, quando permitido.
+- `app.js`: controle das perguntas frequentes.
+- `acolhimento.svg` e `favicon.svg`: imagens vetoriais do projeto.
 
-O conteúdo de `dist/` também pode ser hospedado em qualquer hospedagem estática. A configuração local de outro serviço de hospedagem está ignorada pelo Git e não deve ser enviada ao GitHub.
+Edite esses arquivos na raiz e envie as alterações para `main`. Os caminhos relativos funcionam tanto no domínio próprio quanto em `https://yeltsx.github.io/vnes/`.
 
-## Edição
+## Visualização local e exportação
 
-- `dist/index.html`: textos e links do Telegram/Discord.
-- `dist/styles.css`: cores, fontes, layout e adaptação para celular.
-- `dist/app.js`: comportamento do FAQ; conteúdo e links funcionam sem JavaScript.
-- `dist/theme.js`: alternância entre modo claro, escuro e automático. A preferência é guardada apenas no navegador, quando permitido.
-- `export-preview.mjs`: gera a versão independente em `exports/VNES-Preview.html` com `node export-preview.mjs`.
-- `dist/acolhimento.svg`: ilustração vetorial original.
+Com Node.js, execute `npm run dev` e abra `http://127.0.0.1:4173`. O servidor local disponibiliza somente os arquivos públicos do site.
 
-O Google Fonts é opcional: fontes locais de substituição estão definidas. Não há cookies, analytics ou formulários neste site. O armazenamento local guarda somente a escolha de tema. As plataformas externas têm políticas próprias.
+Para criar uma versão HTML independente, execute `npm run export`. O resultado fica em `exports/VNES-Preview.html`. Essa pasta está ignorada pelo Git e não faz parte da publicação.
 
-## Conteúdo de apoio
+O Google Fonts é opcional; há fontes locais de substituição. Não há cadastro, banco de dados, analytics ou formulários. As plataformas externas têm políticas próprias.
 
-O contato de emergência é externo ao VNES: https://www.gov.br/saude/pt-br/composicao/saes/samu-192 (emergência, 192; consultado em 7 de dezembro de 2026). O site diferencia apoio humano de atendimento clínico e não promete disponibilidade imediata, confidencialidade de grupos ou resultados terapêuticos. A linguagem acolhe assuntos difíceis de compartilhar e pessoas que não encontraram acolhimento nos espaços tradicionais, sem expor ou rotular grupos específicos.
+## Proposta
+
+O VNES oferece escuta e apoio humano, sem vínculo político ou religioso. Opiniões são compartilhadas quando solicitadas. O conteúdo acolhe assuntos difíceis de compartilhar, sem expor ou rotular grupos específicos.
+
+O projeto não oferece diagnósticos ou psicoterapia, não substitui acompanhamento profissional e não promete resposta imediata, confidencialidade de grupos ou resultados terapêuticos.

@@ -3,13 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const project = path.dirname(fileURLToPath(import.meta.url));
-const source = name => fs.readFileSync(path.join(project, 'dist', name), 'utf8');
-// Branch-based Pages serves the repository root. Keep one content source in dist/.
-const entry = source('index.html').replace(
-  /(src|href)="\.\/([^"]+)"/g,
-  (_, attribute, asset) => `${attribute}="./dist/${asset}"`
-);
-fs.writeFileSync(path.join(project, 'index.html'), entry);
+const source = name => fs.readFileSync(path.join(project, name), 'utf8');
 // Remove the whole import line: font URLs contain semicolons inside url(...).
 const css = source('styles.css').replace(/^@import[^\r\n]*(?:\r?\n|$)/gm, '');
 if (!css.trimStart().startsWith(':root{')) throw new Error('Missing root palette in exported CSS.');
@@ -24,4 +18,4 @@ const html = source('index.html')
 if (/(?:src|href)="\.\//.test(html)) throw new Error('Unresolved local asset in preview.');
 fs.mkdirSync(path.join(project, 'exports'), { recursive: true });
 fs.writeFileSync(path.join(project, 'exports', 'VNES-Preview.html'), html);
-console.log('Root entry and self-contained preview generated with intact root palette.');
+console.log('Self-contained preview generated from the root website files.');
