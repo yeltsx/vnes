@@ -1,6 +1,6 @@
 # VNES — Você Não Está Sozinho
 
-Site estático em português, feito com HTML, CSS e JavaScript. Escutar sem julgamentos, com apoio pelo Telegram e Discord.
+Site estático em português, feito com HTML, CSS e JavaScript. O VNES é um projeto do [Via Libertas](https://vialibertas.com.br/). Escutar sem julgamentos, com apoio pelo Telegram e Discord.
 
 ## Publicação pelo GitHub Pages
 

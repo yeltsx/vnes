@@ -70,3 +70,4 @@ a:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid var
 @media(max-width:950px){.header-inner nav{display:none}}
 @media(max-width:600px){.header-cta{display:none}.header-inner{gap:14px}}
 .faqs p a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.project-link{color:var(--green);font-weight:600;text-decoration:underline;text-underline-offset:3px}
